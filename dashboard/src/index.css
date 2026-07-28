@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --ink-soft: #4a4a4a;
+  --line: #e8e8e8;
+  --surface: #fafafa;
+  --fill-dark: #0a0a0a;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .display {
+    font-family: 'Merriweather', Georgia, serif;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .hairline {
+    border-color: var(--line);
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .field {
+    @apply w-full rounded-none border border-line bg-white px-3 py-2 text-sm text-ink outline-none;
+  }
+
+  .field:focus {
+    border-color: var(--ink);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center border border-ink px-4 py-2 text-sm transition-colors;
+  }
+
+  .btn:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .btn-solid {
+    @apply inline-flex items-center justify-center border border-ink bg-ink px-4 py-2 text-sm text-white transition-opacity;
+  }
+
+  .btn-solid:hover {
+    opacity: 0.85;
+  }
+}
+
+/* Remove number input spinners — steppers handle increments. */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+*:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
